@@ -234,7 +234,7 @@ export async function createPullRequestFromChanges(
   const commit = await githubJson<{ sha: string }>(config, "/git/commits", {
     method: "POST",
     body: JSON.stringify({
-      message: `feat(${prefix}): ${input.featureTitle}\n\nAutomated by Jal AI builder.\nFeature ID: ${input.featureId}`,
+      message: `feat(${prefix}): ${input.featureTitle}\n\nAutomated by Code Robo AI builder.\nFeature ID: ${input.featureId}`,
       tree: tree.sha,
       parents: [baseSha],
     }),
@@ -318,7 +318,7 @@ export async function mergePullRequest(
       method: "PUT",
       body: JSON.stringify({
         commit_title: input?.title ?? pr.title,
-        commit_message: input?.message ?? `Jal: approved and merged PR #${prNumber}`,
+        commit_message: input?.message ?? `Code Robo: approved and merged PR #${prNumber}`,
         merge_method: input?.method ?? "squash",
       }),
     },

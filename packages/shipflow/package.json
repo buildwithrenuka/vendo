@@ -1,7 +1,7 @@
 {
   "name": "@jal_ai/jal",
   "version": "0.1.0",
-  "description": "Jal — context-adaptive AI pipeline: feature triage, tasks, code builder & GitHub PR merge for any product",
+  "description": "Code Robo — context-adaptive AI pipeline: feature triage, tasks, code builder & GitHub PR merge for any product",
   "type": "module",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",

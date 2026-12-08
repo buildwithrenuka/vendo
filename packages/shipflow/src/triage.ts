@@ -33,7 +33,7 @@ function normalizeForMatch(text: string): string {
 const STOP_WORDS = new Set([
   "a", "an", "the", "and", "or", "for", "to", "in", "on", "with", "from", "of", "is", "it", "be", "as", "at",
   "i", "we", "my", "our", "want", "need", "add", "feature", "request", "please", "would", "like", "can", "could",
-  "buyer", "supplier", "vendo", "dashboard",
+  "buyer", "supplier", "dashboard",
 ]);
 
 function tokenizeForMatch(text: string): string[] {
@@ -383,7 +383,7 @@ ${existingCatalog}
 
 ${buyerHistoryPrompt ? `This customer's recent requests — if the new request duplicates a shipped or in-flight item, use status=already_exists:\n${buyerHistoryPrompt}\n` : ""}
 
-Evaluate the request like Jal: business context first, not code.
+Evaluate the request like Code Robo: business context first, not code.
 
 Respond with JSON only:
 {

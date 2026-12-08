@@ -30,7 +30,7 @@ export async function reviewPullRequestAgainstPrd(
     };
   }
 
-  const systemPrompt = `You are Jal QA Agent for ${shipflow.productName}. Review a GitHub pull request against the product requirements.
+  const systemPrompt = `You are Code Robo QA Agent for ${shipflow.productName}. Review a GitHub pull request against the product requirements.
 ${shipflow.productContext}
 
 Evaluate whether the implementation satisfies the PRD for this product domain — not just syntax.

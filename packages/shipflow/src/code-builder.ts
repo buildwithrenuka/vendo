@@ -36,7 +36,7 @@ export async function runAiCodeBuilder(input: {
 }): Promise<AiBuildResult> {
   const repoContext = await fetchRepoContext(input.github, 10);
 
-  const systemPrompt = `You are Jal AI Builder for ${input.shipflow.productName}. Write production-ready code changes and open a pull request.
+  const systemPrompt = `You are Code Robo AI Builder for ${input.shipflow.productName}. Write production-ready code changes and open a pull request.
 ${input.shipflow.stackContext}
 
 Product context (build features that fit this domain):

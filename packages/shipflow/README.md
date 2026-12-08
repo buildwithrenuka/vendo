@@ -1,6 +1,6 @@
 # @jal_ai/jal
 
-**Jal** — context-adaptive AI pipeline: feature triage → engineering tasks → code builder → GitHub PR → merge.  
+**Code Robo** — context-adaptive AI pipeline: feature triage → engineering tasks → code builder → GitHub PR → merge.  
 Works like water: same pipeline, any product domain (procurement, travel, fintech, SaaS).
 
 [![npm version](https://img.shields.io/npm/v/@jal_ai/jal)](https://www.npmjs.com/package/@jal_ai/jal)
@@ -119,7 +119,7 @@ const review = await reviewPullRequestAgainstPrd(
 if (review.verdict === "pass") {
   await mergePullRequest(github!, build.prNumber, {
     title: "feat: multi-city flight search",
-    message: "Jal: human approved",
+    message: "Code Robo: human approved",
   });
 }
 ```
@@ -130,7 +130,7 @@ if (review.verdict === "pass") {
 
 | Variable | Description |
 |----------|-------------|
-| `JAL_PROFILE` | `vendo` · `travel` · `generic` |
+| `JAL_PROFILE` | `travel` · `generic` |
 | `JAL_PRODUCT_NAME` | Display name shown to AI |
 | `JAL_PRODUCT_CONTEXT` | Markdown — what your product does |
 | `JAL_STACK_CONTEXT` | Tech stack hints for code builder |
@@ -210,7 +210,7 @@ npm publish --access public
 
 ## Reference app
 
-Full integration demo: [github.com/buildwithrenuka/vendo](https://github.com/buildwithrenuka/vendo) — Vendo uses Jal for buyer feature requests + internal dev queue.
+Full integration: [github.com/buildwithrenuka/vendo](https://github.com/buildwithrenuka/vendo) — Code Robo Studio hosts the river, widget, and pipeline.
 
 ---
 

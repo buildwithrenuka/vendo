@@ -160,19 +160,6 @@ export interface InternalDashboardStats {
   awaitingApproval: number;
 }
 
-export type VendoEmployeeRole = "admin" | "engineer";
-
-export interface VendoEmployeePublic {
-  id: string;
-  userId: string;
-  username: string;
-  email: string;
-  name: string | null;
-  employeeRole: VendoEmployeeRole;
-  isActive: boolean;
-  createdAt: string;
-}
-
 export const DEV_QUEUE_STATUS_LABELS: Record<DevQueueStatus, string> = {
   queued: "Queued",
   building: "Started working",
@@ -182,7 +169,7 @@ export const DEV_QUEUE_STATUS_LABELS: Record<DevQueueStatus, string> = {
   shipped: "Shipped",
 };
 
-/** Jal pipeline order for employee board columns */
+/** Code Robo pipeline order for employee board columns */
 export const JAL_PIPELINE: DevQueueStatus[] = [
   "queued",
   "building",
@@ -239,131 +226,14 @@ export interface User {
   createdAt: string;
 }
 
-export interface Invite {
-  id: string;
-  buyerId: string;
-  email: string;
-  expiresAt: string;
-  acceptedAt: string | null;
-  createdAt: string;
-}
-
-export interface FormField {
-  id: string;
-  type: "text" | "email" | "phone" | "file" | "date" | "select" | "textarea";
-  label: string;
-  required: boolean;
-  options?: string[];
-  placeholder?: string;
-}
-
-export interface FormSchema {
-  title: string;
-  description?: string;
-  fields: FormField[];
-}
-
-export interface FormTemplate {
-  id: string;
-  buyerId: string;
-  name: string;
-  version: number;
-  schema: FormSchema;
-  publishedAt: string | null;
-  createdAt: string;
-}
-
-export interface FormSubmission {
-  id: string;
-  formTemplateId: string;
-  supplierId: string;
-  buyerId: string;
-  data: Record<string, unknown>;
-  status: SubmissionStatus;
-  ruleResults: RuleCheckResult[] | null;
-  createdAt: string;
-  submittedAt: string | null;
-}
-
-export type RuleOperator =
-  | "equals"
-  | "not_equals"
-  | "contains"
-  | "not_empty"
-  | "date_not_expired"
-  | "matches_pattern";
-
-export interface StructuredRule {
-  id: string;
-  field: string;
-  operator: RuleOperator;
-  value?: string;
-  description: string;
-}
-
-export interface RuleCheckResult {
-  ruleId: string;
-  passed: boolean;
-  message: string;
-}
-
-export interface ApprovalRuleset {
-  id: string;
-  buyerId: string;
-  naturalLanguage: string;
-  structuredRules: StructuredRule[];
-  createdAt: string;
-}
-
-export interface PrefillSuggestion {
-  fieldId: string;
-  value: string;
-  confidence: "high" | "medium" | "low";
-  source: string;
-}
-
-export type ScorecardRating = "green" | "yellow" | "red";
-
-export interface SupplierScorecard {
-  rating: ScorecardRating;
-  approvedCount: number;
-  rejectedCount: number;
-  autoApprovedCount: number;
-}
-
-export interface SupplierProfile {
-  supplierId: string;
-  profileData: Record<string, unknown>;
-  verifiedAt: string | null;
-}
-
-export type GstMatchStatus = "pending" | "matched" | "mismatch" | "missing";
-
-export interface GstInvoice {
-  id: string;
-  buyerId: string;
-  supplierId: string | null;
-  invoiceNumber: string;
-  invoiceDate: string;
-  supplierGst: string | null;
-  taxableAmount: number | null;
-  gstAmount: number | null;
-  matchStatus: GstMatchStatus;
-  matchedSubmissionId: string | null;
-  notes: string | null;
-  createdAt: string;
-}
-
-export const STANDARD_TIER_MAX_SUPPLIERS = 3;
-
 export interface ApiError {
   error: string;
   code?: string;
 }
 
-/** Jal Studio — per-product workspace attached to a GitHub repo */
+/** Code Robo Studio — per-product workspace attached to a GitHub repo */
 export interface JalProjectContext {
-  profile: "vendo" | "travel" | "generic";
+  profile: "travel" | "generic";
   productName: string;
   productContext: string;
   stackContext: string;

@@ -5,7 +5,7 @@ export type ShipFlowExistingFeature = {
   description: string;
 };
 
-export type ShipFlowProfile = "vendo" | "travel" | "generic";
+export type ShipFlowProfile = "travel" | "generic";
 
 export type ShipFlowContext = {
   profile: ShipFlowProfile;
@@ -17,63 +17,6 @@ export type ShipFlowContext = {
   primaryUserLabels: string[];
   feedbackTabUrl: string;
 };
-
-const VENDO_EXISTING: ShipFlowExistingFeature[] = [
-  {
-    keywords: ["whatsapp", "wa.me", "invite link", "share invite"],
-    name: "WhatsApp invite & reminders",
-    url: "/dashboard#invites",
-    description: "Share supplier invites and form reminders via WhatsApp from your buyer dashboard.",
-  },
-  {
-    keywords: ["gst", "itc", "gstr", "2a", "2b", "reconcil", "input tax"],
-    name: "GST / ITC reconciliation",
-    url: "/dashboard?tab=setup",
-    description: "Match supplier invoices against onboarded GST numbers (Enterprise).",
-  },
-  {
-    keywords: ["verified badge", "verify once", "reuse", "supplier profile"],
-    name: "Verified Once, Reuse Everywhere",
-    url: "/dashboard",
-    description: "Suppliers verify once and reuse their profile with new buyers.",
-  },
-  {
-    keywords: ["scorecard", "rating", "supplier score", "traffic light", "reliable"],
-    name: "Supplier scorecard",
-    url: "/dashboard?tab=suppliers",
-    description: "Green / yellow / red ratings based on onboarding and review history.",
-  },
-  {
-    keywords: ["form builder", "custom form", "onboarding form", "compliance form"],
-    name: "Custom onboarding forms",
-    url: "/dashboard?tab=setup",
-    description: "Build versioned supplier onboarding forms with custom fields.",
-  },
-  {
-    keywords: ["auto-approv", "approval rule", "rule based"],
-    name: "Rule-based auto-approval",
-    url: "/dashboard?tab=setup",
-    description: "Describe rules in plain language; clear submissions auto-approve.",
-  },
-  {
-    keywords: ["invite", "supplier invite", "7-day link"],
-    name: "Invite-first onboarding",
-    url: "/dashboard",
-    description: "Send secure invite links to suppliers via email or WhatsApp.",
-  },
-  {
-    keywords: ["ai prefill", "prefill", "suggest"],
-    name: "AI prefill for suppliers",
-    url: "/dashboard",
-    description: "AI suggests field values; suppliers review and confirm before submit.",
-  },
-  {
-    keywords: ["feature request", "product feedback", "roadmap"],
-    name: "Feature request & AI product review",
-    url: "/dashboard?tab=feedback",
-    description: "Submit ideas; AI reviews business fit and tracks delivery status.",
-  },
-];
 
 const TRAVEL_EXISTING: ShipFlowExistingFeature[] = [
   {
@@ -136,30 +79,6 @@ const GENERIC_EXISTING: ShipFlowExistingFeature[] = [
 ];
 
 const PRESETS: Record<ShipFlowProfile, Omit<ShipFlowContext, "profile">> = {
-  vendo: {
-    productName: "Vendo",
-    productContext: `Vendo is a B2B supplier onboarding platform for mid-size buyers (procurement teams).
-Core jobs-to-be-done:
-- Invite suppliers and collect compliance data via customizable forms
-- Review / auto-approve submissions with rules
-- Track supplier pipeline, scorecards, GST reconciliation (Enterprise)
-- WhatsApp-first outreach for suppliers who live on mobile
-
-We do NOT build: generic CRM, full ERP, accounting, crypto, social networks, unrelated consumer apps.`,
-    stackContext: `Vendo monorepo stack:
-- apps/api: Cloudflare Workers + Hono + D1 SQLite
-- apps/web: React + Vite + TypeScript
-- packages/shared: shared types
-- Use existing patterns: routes in apps/api/src/routes, UI in apps/web/src
-- Prefer minimal, focused changes (max 4 files)`,
-    existingFeatures: VENDO_EXISTING,
-    outOfScopeTerms: [
-      "cryptocurrency", "crypto wallet", "dating app", "social media feed",
-      "video streaming", "game engine", "blockchain nft", "payroll software",
-    ],
-    primaryUserLabels: ["buyer (procurement)", "supplier", "both"],
-    feedbackTabUrl: "/dashboard?tab=feedback",
-  },
   travel: {
     productName: "Travel app",
     productContext: `This is a consumer/travel-agent travel booking product.
@@ -200,8 +119,8 @@ Prefer minimal, focused changes (max 4 files). Match existing patterns in apps/ 
 
 function parseProfile(raw: string | undefined): ShipFlowProfile {
   const value = raw?.trim().toLowerCase();
-  if (value === "travel" || value === "generic" || value === "vendo") return value;
-  return "vendo";
+  if (value === "travel") return "travel";
+  return "generic";
 }
 
 function parseJsonFeatures(raw: string | undefined): ShipFlowExistingFeature[] | null {
@@ -251,7 +170,7 @@ function envStr(config: JalEnvConfig, jalKey: keyof JalEnvConfig, legacyKey: key
   return typeof v === "string" ? v : undefined;
 }
 
-/** Load Jal product context from env vars or a config record. */
+/** Load Code Robo product context from env vars or a config record. */
 export function loadJalContext(config: JalEnvConfig): ShipFlowContext {
   const profile = parseProfile(envStr(config, "JAL_PROFILE", "SHIPFLOW_PROFILE"));
   const preset = PRESETS[profile];
@@ -283,7 +202,7 @@ export const getShipFlowContext = getJalContext;
 
 /** Fallback when triage runs without env (tests / legacy callers). */
 export function getDefaultJalContext(): ShipFlowContext {
-  return { profile: "vendo", ...PRESETS.vendo };
+  return { profile: "generic", ...PRESETS.generic };
 }
 
 /** @deprecated use getDefaultJalContext */
@@ -320,7 +239,7 @@ export function looksOutOfScope(text: string, ctx: ShipFlowContext): boolean {
 }
 
 export function jalBranding(_ctx?: ShipFlowContext): string {
-  return "Jal";
+  return "Code Robo";
 }
 
 /** @deprecated use jalBranding */
