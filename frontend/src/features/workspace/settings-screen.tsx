@@ -22,7 +22,7 @@ export function SettingsScreen() {
       <section className="rounded-xl border border-border bg-card p-5">
         <h2 className="text-base font-medium">Account</h2>
         <p className="mt-2 text-sm text-muted-foreground">
-          This environment uses the local development identity until Better Auth owns registration and sessions. Passwords are not stored by CodeRobo.
+          Email and password sign-in, email verification, password reset, and database-backed sessions are managed by Better Auth.
         </p>
       </section>
       <section className="rounded-xl border border-border bg-card p-5">

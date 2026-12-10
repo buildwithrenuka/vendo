@@ -2,8 +2,10 @@
 
 import { BrandLink } from "@/components/layout/brand"
 import { ThemeToggle } from "@/components/layout/theme-toggle"
+import { Alert } from "@/components/ui/alert"
 import { Button } from "@/components/ui/button"
 import { useSelection } from "@/features/workspace/selection"
+import { authClient } from "@/lib/auth-client"
 import { listWorkspaces } from "@/lib/api/endpoints/workspaces"
 import { queryKeys } from "@/lib/api/query-keys"
 import { useQuery, useQueryClient } from "@tanstack/react-query"
@@ -111,20 +113,40 @@ function SignOutButton() {
   const router = useRouter()
   const queryClient = useQueryClient()
   const { clearSelection } = useSelection()
+  const [error, setError] = useState(false)
+  const [pending, setPending] = useState(false)
 
   return (
-    <Button
-      type="button"
-      variant="outline"
-      size="sm"
-      onClick={() => {
-        clearSelection()
-        queryClient.clear()
-        router.push("/login")
-      }}
-    >
-      Sign out
-    </Button>
+    <div className="flex items-center gap-2">
+      {error ? <Alert>Could not sign out. Please try again.</Alert> : null}
+      <Button
+        type="button"
+        variant="outline"
+        size="sm"
+        disabled={pending}
+        onClick={async () => {
+        setPending(true)
+        setError(false)
+        try {
+          const result = await authClient.signOut()
+          if (result.error) {
+            setError(true)
+            return
+          }
+          clearSelection()
+          queryClient.clear()
+          router.replace("/login")
+          router.refresh()
+        } catch {
+          setError(true)
+        } finally {
+          setPending(false)
+        }
+        }}
+      >
+        {pending ? "Signing out" : "Sign out"}
+      </Button>
+    </div>
   )
 }
 

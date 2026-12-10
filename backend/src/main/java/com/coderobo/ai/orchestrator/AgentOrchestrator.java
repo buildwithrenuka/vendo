@@ -2,7 +2,7 @@ package com.coderobo.ai.orchestrator;
 
 import com.coderobo.ai.job.BackgroundJob;
 import com.coderobo.ai.job.JobService;
-import com.coderobo.triage.service.TriageAgent;
+import com.coderobo.delivery.triage.service.TriageAgent;
 
 import org.springframework.scheduling.annotation.Async;
 import org.springframework.stereotype.Component;

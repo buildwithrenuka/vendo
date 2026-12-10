@@ -38,7 +38,23 @@ export function AcceptInvitationScreen() {
   }
 
   if (invitation.isPending) return <LoadingRows />
-  if (invitation.isError) return <ErrorState error={invitation.error} onRetry={() => invitation.refetch()} />
+  if (invitation.isError) {
+    if (invitation.error instanceof ApiError && invitation.error.status === 401) {
+      return (
+        <Card className="w-full max-w-md">
+          <CardHeader>
+            <CardTitle className="text-xl">Sign in to view this invitation</CardTitle>
+            <CardDescription>After signing in or creating an account, return to this invitation link to accept it.</CardDescription>
+          </CardHeader>
+          <CardContent className="flex flex-wrap gap-2">
+            <LinkButton href="/login">Sign in</LinkButton>
+            <LinkButton href="/signup" variant="outline">Create account</LinkButton>
+          </CardContent>
+        </Card>
+      )
+    }
+    return <ErrorState error={invitation.error} onRetry={() => invitation.refetch()} />
+  }
 
   const preview = invitation.data.data
   const accepted = accept.data?.data

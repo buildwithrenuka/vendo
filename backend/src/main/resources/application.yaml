@@ -23,11 +23,19 @@ coderobo:
   openai:
     api-key: ${OPENAI_API_KEY:}
     model: ${OPENAI_MODEL:gpt-4o-mini}
+  github-app:
+    app-id: ${GITHUB_APP_ID:}
+    slug: ${GITHUB_APP_SLUG:}
+    private-key: ${GITHUB_APP_PRIVATE_KEY:}
+  mail:
+    resend-api-key: ${RESEND_API_KEY:}
+    from: ${AUTH_EMAIL_FROM:CodeRobo <onboarding@resend.dev>}
+    app-base-url: ${APP_BASE_URL:http://localhost:3000}
   security:
     internal-token:
       issuer: coderobo-bff
       audience: coderobo-api
-      secret: ${CODEROBO_INTERNAL_TOKEN_SECRET:dev-only-internal-token-secret-key}
+      secret: ${CODEROBO_INTERNAL_TOKEN_SECRET:}
       max-lifetime-seconds: 900
   webhooks:
     github-secret: ${CODEROBO_GITHUB_WEBHOOK_SECRET:dev-only-github-webhook-secret-key}

@@ -1,8 +1,18 @@
 import { NextResponse } from "next/server"
+import { auth } from "@/lib/auth"
+import { issueInternalToken } from "@/lib/internal-token"
 
 const HOP_BY_HOP = ["connection", "keep-alive", "transfer-encoding", "upgrade", "host", "content-length"]
 
 async function proxy(request: Request, path: string[]) {
+  const session = await auth.api.getSession({ headers: request.headers })
+  if (!session?.user.emailVerified) {
+    return NextResponse.json(
+      { code: "UNAUTHENTICATED", message: "Authentication is required.", timestamp: new Date().toISOString() },
+      { status: 401 },
+    )
+  }
+
   const origin = process.env.CODEROBO_API_ORIGIN ?? "http://localhost:8080"
   const incoming = new URL(request.url)
   const target = new URL(`/api/v1/${path.map(encodeURIComponent).join("/")}`, origin)
@@ -10,10 +20,14 @@ async function proxy(request: Request, path: string[]) {
   const headers = new Headers()
   request.headers.forEach((value, key) => {
     const name = key.toLowerCase()
-    if (!HOP_BY_HOP.includes(name) && name !== "cookie") {
+    if (!HOP_BY_HOP.includes(name) && name !== "cookie" && name !== "authorization") {
       headers.set(key, value)
     }
   })
+  headers.set(
+    "Authorization",
+    `Bearer ${issueInternalToken(session.user.id, session.user.email, session.user.name)}`,
+  )
   const hasBody = request.method !== "GET" && request.method !== "HEAD"
   const response = await fetch(target, {
     method: request.method,

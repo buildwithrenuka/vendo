@@ -34,7 +34,8 @@ public class SecurityConfig {
 				.cors(cors -> cors.configurationSource(corsConfigurationSource()))
 				.sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
 				.authorizeHttpRequests(auth -> auth
-						.anyRequest().permitAll())
+						.requestMatchers("/api/health", "/api/v1/webhooks/**").permitAll()
+						.anyRequest().authenticated())
 				.exceptionHandling(errors -> errors
 						.authenticationEntryPoint((request, response, exception) -> write(response, HttpStatus.UNAUTHORIZED,
 								"UNAUTHENTICATED", "Authentication is required."))

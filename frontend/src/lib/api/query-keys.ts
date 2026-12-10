@@ -11,6 +11,7 @@ export const queryKeys = {
     invitations: (id: string) => ["projects", id, "invitations"] as const,
     accessRequests: (id: string) => ["projects", id, "access-requests"] as const,
     repositories: (id: string) => ["projects", id, "repositories"] as const,
+    github: (id: string) => ["projects", id, "github"] as const,
     feedback: (id: string) => ["projects", id, "feedback"] as const,
     pullRequests: (id: string) => ["projects", id, "pull-requests"] as const,
     deployments: (id: string) => ["projects", id, "deployments"] as const,

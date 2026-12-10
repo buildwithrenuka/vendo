@@ -16,6 +16,7 @@ import {
   listProjectMembers,
   rejectAccessRequest,
 } from "@/lib/api/endpoints/projects"
+import { getGithubInstallUrl, listGithubInstallations, listGithubRepositories } from "@/lib/api/endpoints/github"
 import { connectRepository, listRepositories } from "@/lib/api/endpoints/repositories"
 import { listDeployments, listPullRequests } from "@/lib/api/endpoints/delivery"
 import { listFeedback } from "@/lib/api/endpoints/feedback"
@@ -63,6 +64,18 @@ export function ProjectScreen() {
     queryKey: queryKeys.projects.repositories(projectId),
     queryFn: ({ signal }) => listRepositories(projectId, 0, 50, signal),
   })
+  const githubInstallations = useQuery({
+    queryKey: [...queryKeys.projects.github(projectId), "installations"],
+    queryFn: ({ signal }) => listGithubInstallations(projectId, signal),
+    retry: false,
+  })
+  const installed = (githubInstallations.data?.data.length ?? 0) > 0
+  const githubRepositories = useQuery({
+    queryKey: [...queryKeys.projects.github(projectId), "repositories"],
+    queryFn: ({ signal }) => listGithubRepositories(projectId, signal),
+    enabled: installed,
+    retry: false,
+  })
   const feedback = useQuery({
     queryKey: queryKeys.projects.feedback(projectId),
     queryFn: ({ signal }) => listFeedback(projectId, 0, 5, signal),
@@ -92,6 +105,12 @@ export function ProjectScreen() {
   const invite = useMutation({
     mutationFn: (values: z.infer<typeof inviteSchema>) => createInvitation(projectId, values),
     onSuccess: () => inviteForm.reset(),
+  })
+  const startInstall = useMutation({
+    mutationFn: () => getGithubInstallUrl(projectId),
+    onSuccess: (result) => {
+      window.location.assign(result.data.url)
+    },
   })
   const connect = useMutation({
     mutationFn: (values: z.infer<typeof repoSchema>) =>
@@ -150,6 +169,49 @@ export function ProjectScreen() {
             ))}
           </ul>
           {repositories.data?.data.length === 0 ? <p className="mt-2 text-sm text-muted-foreground">No repositories connected.</p> : null}
+          <div className="mt-4 grid gap-2 rounded-lg border border-border p-3 text-sm">
+            <p className="font-medium">GitHub App</p>
+            {(githubInstallations.data?.data ?? []).map((installation) => (
+              <div key={installation.id} className="grid gap-1">
+                <span>
+                  Installed on {installation.accountLogin} <Badge>{humanize(installation.accountType)}</Badge>
+                </span>
+                {installation.missingPermissions && installation.missingPermissions.length > 0 ? (
+                  <Alert>Missing permissions: {installation.missingPermissions.join(", ")}. Update the app permissions on GitHub.</Alert>
+                ) : null}
+              </div>
+            ))}
+            {githubInstallations.isError ? (
+              <p className="text-muted-foreground">You need to be a project admin or workspace owner to manage the GitHub App.</p>
+            ) : null}
+            {installed ? (
+              <label className="grid gap-1.5">
+                <span className="text-muted-foreground">Pick a repository the app can access</span>
+                <select
+                  aria-label="GitHub repository"
+                  className="h-9 rounded-md border border-input bg-background px-2"
+                  defaultValue=""
+                  onChange={(event) => {
+                    const repo = githubRepositories.data?.data.find((item) => `${item.owner}/${item.name}` === event.target.value)
+                    if (repo) repoForm.reset({ owner: repo.owner, repositoryName: repo.name, defaultBranch: repo.defaultBranch })
+                  }}
+                >
+                  <option value="">Select</option>
+                  {(githubRepositories.data?.data ?? []).map((repo) => (
+                    <option key={repo.id} value={`${repo.owner}/${repo.name}`}>
+                      {repo.owner}/{repo.name}
+                    </option>
+                  ))}
+                </select>
+              </label>
+            ) : null}
+            {startInstall.isError ? (
+              <Alert>{startInstall.error instanceof ApiError ? startInstall.error.message : "The GitHub install could not be started."}</Alert>
+            ) : null}
+            <Button type="button" variant="outline" disabled={startInstall.isPending} onClick={() => startInstall.mutate()}>
+              {installed ? "Add or change repositories on GitHub" : "Install GitHub App"}
+            </Button>
+          </div>
           <form className="mt-4 grid gap-3" onSubmit={repoForm.handleSubmit((values) => connect.mutate(values))}>
             <div className="grid gap-3 sm:grid-cols-2">
               <div className="grid gap-1.5">
@@ -199,7 +261,7 @@ export function ProjectScreen() {
               <Alert>{invite.error instanceof ApiError ? invite.error.message : "The invitation could not be created."}</Alert>
             ) : null}
             {invite.isSuccess ? (
-              <Alert>Invitation created. Share the one-time link privately. The token is shown once: {invite.data.data.token}</Alert>
+              <Alert>Invitation created and emailed. If it does not arrive, share this one-time token privately. It is shown once: {invite.data.data.token}</Alert>
             ) : null}
             <Button type="submit" disabled={invite.isPending}>
               Send invitation

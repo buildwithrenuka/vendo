@@ -1,15 +1,47 @@
+# dependencies
 node_modules/
+.pnp
+.pnp.*
+
+# build output
 dist/
-.wrangler/
-.dev.vars
+build/
+out/
+frontend/.next/
+backend/target/
+backend/.mvn/wrapper/maven-wrapper.jar
+*.tsbuildinfo
+next-env.d.ts
+coverage/
+
+# env files
 .env
 .env.*
 !.env.example
 *.local
+
+# logs and debug
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+HELP.md
+
+# keys
+*.pem
+
+# IDEs and OS
+.idea/
+*.iml
+*.iws
+*.ipr
+.vscode/
+.classpath
+.factorypath
+.project
+.settings/
+.apt_generated
+.springBeans
+.sts4-cache
+.vercel
 .DS_Store
 Thumbs.db
-demo-output/
-scripts/demo/bg-music.mp3
-scripts/demo/youtube-music.mp3
-scripts/demo/youtube-music.webm
-scripts/bin/

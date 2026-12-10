@@ -27,13 +27,14 @@ public class InternalTokenAuthenticationFilter extends OncePerRequestFilter {
 	protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain filterChain)
 			throws ServletException, IOException {
 		String header = request.getHeader(HttpHeaders.AUTHORIZATION);
-		if (request.getRequestURI().startsWith("/api/v1/webhooks/")) {
+		String requestUri = request.getRequestURI();
+		if (requestUri.equals("/api/health") || requestUri.startsWith("/api/v1/webhooks/")) {
 			filterChain.doFilter(request, response);
 			return;
 		}
 		if (header == null || !header.startsWith("Bearer ")) {
-			authenticate(new AuthenticatedIdentity("local-dev", "dev@localhost", "Local Dev"));
-			filterChain.doFilter(request, response);
+			SecurityConfig.write(response, org.springframework.http.HttpStatus.UNAUTHORIZED,
+					"UNAUTHENTICATED", "Authentication is required.");
 			return;
 		}
 		try {
