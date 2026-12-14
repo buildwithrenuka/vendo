@@ -1,6 +1,6 @@
 "use client"
 
-import { EmptyState, ErrorState, LoadingRows, RefreshNote } from "@/components/feedback/states"
+import { EmptyState, ErrorState, LoadingRows, RefreshNote } from "@/components/shared/states"
 import { PageHeading } from "@/components/layout/page-heading"
 import { RoboAssistant } from "@/components/mascot/robo"
 import { Badge } from "@/components/ui/badge"

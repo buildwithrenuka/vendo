@@ -1,4 +1,4 @@
-import { LoadingRows } from "@/components/feedback/states"
+import { LoadingRows } from "@/components/shared/states"
 import { EditorScreen } from "@/features/editor/editor-screen"
 import type { Metadata } from "next"
 import { Suspense } from "react"

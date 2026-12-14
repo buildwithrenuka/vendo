@@ -1,12 +1,20 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-  <rect width="32" height="32" rx="8" fill="#0077ff"/>
-  <rect x="11" y="3.5" width="10" height="2.5" rx="1.2" fill="#e8f7ff"/>
-  <rect x="14.2" y="1.2" width="3.6" height="3.4" rx="1.2" fill="#2ee0ff"/>
-  <rect x="6.5" y="6.5" width="19" height="13.5" rx="4" fill="#f4fbff"/>
-  <rect x="9.2" y="9.2" width="13.6" height="8" rx="2.2" fill="#071422"/>
-  <circle cx="13.2" cy="13.2" r="1.45" fill="#2ee0ff"/>
-  <circle cx="18.8" cy="13.2" r="1.45" fill="#2ee0ff"/>
-  <rect x="14.2" y="15.3" width="3.6" height="1" rx="0.5" fill="#00c2e8"/>
-  <rect x="10" y="21" width="12" height="7.2" rx="2.4" fill="#f4fbff"/>
-  <rect x="14.4" y="23.2" width="3.2" height="3.2" rx="0.8" fill="#0077ff"/>
+  <style>
+    .d { transform-box: fill-box; transform-origin: 50% 100%; animation: hop 0.5s ease-in-out infinite alternate; }
+    @keyframes hop { from { transform: translateY(0) rotate(-7deg); } to { transform: translateY(-1.8px) rotate(7deg); } }
+  </style>
+  <rect width="32" height="32" rx="8" fill="#0c150b"/>
+  <g class="d">
+    <rect x="6" y="10" width="20" height="14" rx="5" fill="#f6fbee" stroke="#3f8a1e" stroke-width="1.2"/>
+    <rect x="8" y="13" width="16" height="7" rx="2.4" fill="#05080f"/>
+    <rect x="8.4" y="13.4" width="15.2" height="6" rx="2" fill="#05080f" stroke="#a6e06a" stroke-width="0.8"/>
+    <path d="M10 15 H14" stroke="#a6e06a" stroke-width="1" stroke-linecap="round"/>
+    <path d="M6.6 12 Q6.6 4.4 16 4.4 Q25.4 4.4 25.4 12 Z" fill="#1c1c24"/>
+    <path d="M23 10.6 L30 11.4 Q31 13 29 13 L22.6 13 Z" fill="#e8743b"/>
+    <rect x="5.6" y="10.6" width="20.8" height="2.4" rx="1.2" fill="#101016"/>
+    <circle cx="16" cy="4.4" r="1.2" fill="#a6e06a"/>
+    <path d="M10 25.4 Q16 30 22 25.4" fill="none" stroke="#ffcf33" stroke-width="1.4" stroke-linecap="round"/>
+    <circle cx="16" cy="28.2" r="1.7" fill="#ffcf33"/>
+    <rect x="9" y="24" width="14" height="3" rx="1.5" fill="#e8743b" opacity="0.0"/>
+  </g>
 </svg>

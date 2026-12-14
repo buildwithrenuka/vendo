@@ -4,7 +4,7 @@ import { auth } from "@/lib/auth"
 import { headers } from "next/headers"
 import { redirect } from "next/navigation"
 import { Suspense, type ReactNode } from "react"
-import { LoadingRows } from "@/components/feedback/states"
+import { LoadingRows } from "@/components/shared/states"
 
 export default function WorkspaceLayout({ children }: { children: ReactNode }) {
   return (

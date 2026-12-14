@@ -1,6 +1,6 @@
 "use client"
 
-import { LoadingRows } from "@/components/feedback/states"
+import { LoadingRows } from "@/components/shared/states"
 import { Alert } from "@/components/ui/alert"
 import { LinkButton } from "@/components/ui/button"
 import { completeGithubInstall } from "@/lib/api/endpoints/github"

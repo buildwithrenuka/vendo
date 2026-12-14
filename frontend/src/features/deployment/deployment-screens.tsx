@@ -1,6 +1,6 @@
 "use client"
 
-import { EmptyState, ErrorState, LoadingRows } from "@/components/feedback/states"
+import { EmptyState, ErrorState, LoadingRows } from "@/components/shared/states"
 import { PageHeading } from "@/components/layout/page-heading"
 import { Badge } from "@/components/ui/badge"
 import { getDeployment, listDeployments } from "@/lib/api/endpoints/delivery"

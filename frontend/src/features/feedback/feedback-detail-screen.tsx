@@ -1,6 +1,6 @@
 "use client"
 
-import { ErrorState, LoadingRows } from "@/components/feedback/states"
+import { ErrorState, LoadingRows } from "@/components/shared/states"
 import { PageHeading } from "@/components/layout/page-heading"
 import { Alert } from "@/components/ui/alert"
 import { Badge } from "@/components/ui/badge"

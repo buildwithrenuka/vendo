@@ -1,6 +1,7 @@
 "use client"
 
 import { BrandLink } from "@/components/layout/brand"
+import { RoboCorner } from "@/components/mascot/robo-corner"
 import { ThemeToggle } from "@/components/layout/theme-toggle"
 import { Alert } from "@/components/ui/alert"
 import { Button } from "@/components/ui/button"
@@ -84,7 +85,7 @@ function NavLinks({ onNavigate }: { onNavigate?: () => void }) {
             key={item.label}
             href={item.href}
             onClick={onNavigate}
-            className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm text-sidebar-foreground hover:bg-sidebar-accent has-data-active:bg-sidebar-accent has-data-active:text-sidebar-accent-foreground"
+            className="flex items-center gap-2 rounded-md px-3 py-2 font-mono text-[13px] text-sidebar-foreground transition-colors hover:bg-sidebar-accent has-data-active:bg-sidebar-accent has-data-active:text-sidebar-accent-foreground has-data-active:shadow-[inset_3px_0_0_var(--chart-4)]"
           >
             <Icon className="size-4 text-primary" />
             {item.label}
@@ -105,6 +106,7 @@ function SidebarBody({ onNavigate }: { onNavigate?: () => void }) {
         <BrandLink href="/projects" />
       </div>
       <NavLinks onNavigate={onNavigate} />
+      <RoboCorner />
     </div>
   )
 }
@@ -205,8 +207,8 @@ export function AppShell({ children }: { children: ReactNode }) {
   const reduce = useReducedMotion()
 
   return (
-    <div className="flex min-h-full flex-1 bg-background">
-      <aside className="sticky top-0 hidden h-screen w-64 shrink-0 border-r border-sidebar-border bg-sidebar lg:block">
+    <div className="room-wall flex min-h-full flex-1">
+      <aside className="sticky top-0 hidden h-screen w-64 shrink-0 border-r-4 border-[var(--wood)] bg-sidebar lg:block">
         <SidebarBody />
       </aside>
       <AnimatePresence>
@@ -219,7 +221,7 @@ export function AppShell({ children }: { children: ReactNode }) {
           >
             <button type="button" className="absolute inset-0 bg-black/50" aria-label="Close menu" onClick={() => setOpen(false)} />
             <motion.aside
-              className="relative h-full w-72 border-r border-sidebar-border bg-sidebar"
+              className="relative h-full w-72 border-r-4 border-[var(--wood)] bg-sidebar"
               initial={reduce ? false : { x: -24 }}
               animate={{ x: 0 }}
             >

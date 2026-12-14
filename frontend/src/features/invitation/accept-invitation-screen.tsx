@@ -1,6 +1,6 @@
 "use client"
 
-import { ErrorState, LoadingRows } from "@/components/feedback/states"
+import { ErrorState, LoadingRows } from "@/components/shared/states"
 import { Alert } from "@/components/ui/alert"
 import { Button, LinkButton } from "@/components/ui/button"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"

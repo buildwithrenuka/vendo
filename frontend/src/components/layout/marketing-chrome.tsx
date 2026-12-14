@@ -6,6 +6,7 @@ import { Button, LinkButton } from "@/components/ui/button"
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion"
 import { Menu, X } from "lucide-react"
 import Link from "next/link"
+import { usePathname } from "next/navigation"
 import { useState } from "react"
 
 const links = [
@@ -17,13 +18,19 @@ const links = [
 export function MarketingHeader() {
   const [open, setOpen] = useState(false)
   const reduce = useReducedMotion()
+  const pathname = usePathname()
   return (
-    <header className="sticky top-0 z-30 border-b border-border bg-background/90 backdrop-blur">
+    <header className="sticky top-0 z-30 border-b border-border bg-background/80 backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
         <BrandLink />
         <nav className="hidden items-center gap-6 text-sm text-muted-foreground md:flex" aria-label="Marketing">
           {links.map((link) => (
-            <Link key={link.href} href={link.href} className="hover:text-foreground">
+            <Link
+              key={link.href}
+              href={link.href}
+              aria-current={pathname === link.href ? "page" : undefined}
+              className="transition-colors hover:text-foreground aria-[current=page]:font-medium aria-[current=page]:text-foreground"
+            >
               {link.label}
             </Link>
           ))}
@@ -73,14 +80,32 @@ export function MarketingHeader() {
 
 export function MarketingFooter() {
   return (
-    <footer className="border-t border-border">
-      <div className="mx-auto flex max-w-6xl flex-col gap-4 px-4 py-8 text-sm text-muted-foreground sm:flex-row sm:items-center sm:justify-between sm:px-6">
-        <p>CodeRobo. Bridge the Gap.</p>
-        <div className="flex gap-4">
-          <Link href="/product">Product</Link>
-          <Link href="/security">Security</Link>
-          <Link href="/login">Sign in</Link>
+    <footer className="baseboard floor mt-8">
+      <div className="mx-auto grid max-w-6xl gap-8 px-4 py-10 text-sm text-foreground/80 sm:px-6 md:grid-cols-[1.5fr_1fr_1fr]">
+        <div className="grid content-start gap-3">
+          <BrandLink />
+          <p className="max-w-xs leading-6">Customer feedback becomes a reviewed pull request. A human approves the plan and the merge.</p>
         </div>
+        <nav className="grid content-start gap-2" aria-label="Product">
+          <p className="font-medium text-foreground">Product</p>
+          {links.map((link) => (
+            <Link key={link.href} href={link.href} className="transition-colors hover:text-foreground">
+              {link.label}
+            </Link>
+          ))}
+        </nav>
+        <nav className="grid content-start gap-2" aria-label="Account">
+          <p className="font-medium text-foreground">Account</p>
+          <Link href="/login" className="transition-colors hover:text-foreground">
+            Sign in
+          </Link>
+          <Link href="/signup" className="transition-colors hover:text-foreground">
+            Create account
+          </Link>
+        </nav>
+      </div>
+      <div className="border-t border-black/20 bg-black/15">
+        <p className="mx-auto max-w-6xl px-4 py-4 font-mono text-xs text-foreground/80 sm:px-6">Welcome home. CodeRobo, Bridge the Gap.</p>
       </div>
     </footer>
   )

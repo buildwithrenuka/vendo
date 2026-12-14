@@ -1,7 +1,7 @@
 import { LoginForm } from "@/features/authentication/login-form"
 import type { Metadata } from "next"
 import { Suspense } from "react"
-import { LoadingRows } from "@/components/feedback/states"
+import { LoadingRows } from "@/components/shared/states"
 
 export const metadata: Metadata = { title: "Sign in" }
 
